@@ -1,11 +1,60 @@
-from flask import Flask
+from flask import Flask, render_template, abort
 
 app = Flask(__name__)
-
+import sqlite3
 
 @app.route('/')
 def index():
-    return 'Hello from Flask!'
+    return render_template('home.html', page_title='HOME')
+
+
+# about route - called by ABOUT in the nav bar and returning information about the site
+@app.route('/about')
+def about():
+    return render_template('about.html', page_title='ABOUT')
+
+
+#List alll the pizzas in alphabetical order
+#eventually link each one to a details page
+@app.route('/cybersecurityissues.html')
+def all_issues():
+    #changed from all_pizzas to all_issues
+    conn = sqlite3.connect('my_database.db')
+    cur = conn.cursor()
+    # **** i will need to update this to match the tables and field names of my database
+    cur.execute('SELECT id, name FROM WebsiteContent ORDER BY name ASC;')
+    # this mean select the primary id from the pizza table sort by name a-z
+    #fetchall returns a list of results
+    cybersecurity = cur.fetchall()
+    print(cybersecurity)  #debug
+    conn.close()  #Be a tidy kiwi
+    return render_template('cybersecurityissues.html',
+                           page_title='Cyber Security Issues',
+                           cybersecurity=cybersecurity)
+
+
+#display the details of one pizza
+@app.route('/pizza/<int:id>')
+def pizza(id):
+    conn = sqlite3.connect('pizza.db')
+    cur = conn.cursor()
+    cur.execute('SELECT * FROM Pizza WHERE id=?;', (id, ))
+    #fetch one returns a tuple containng the result, or NONE!
+    pizza = cur.fetchone()
+    print(pizza)  #debug
+    #how do we handle an empty NONE result here? Could end badly....
+    conn.close()
+    if pizza is None:
+        abort(404)
+    title = pizza[1].upper() + ' PIZZA'
+    return render_template('pizza.html', page_title=title, pizza=pizza)
+
+
+#handle 404 errors
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template("404.html")
+
 
 if __name__ == '__main__':
-  app.run(host='0.0.0.0', port=5000)
+    app.run(debug=True, host='0.0.0.0', port=5000)

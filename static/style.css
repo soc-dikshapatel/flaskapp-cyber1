@@ -1,0 +1,17 @@
+.rightbox{
+  padding: 2%;
+  background-color: lightgrey;
+  width: 50%;
+  height: 200px;
+  float: right;
+}
+
+footer{
+  display: inline-block;
+  width: 100%;
+  position:absolute;
+  bottom:0;
+  height:60px;
+  /*Height of the footer */
+  background:#6cf;
+}
