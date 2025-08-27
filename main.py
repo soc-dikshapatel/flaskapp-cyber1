@@ -16,7 +16,7 @@ def about():
 
 #List alll the pizzas in alphabetical order
 #eventually link each one to a details page
-@app.route('/cybersecurityissues.html')
+@app.route('/cybersecurity_issues')
 def all_issues():
     #changed from all_pizzas to all_issues
     conn = sqlite3.connect('my_database.db')
@@ -30,7 +30,7 @@ def all_issues():
     conn.close()  #Be a tidy kiwi
     return render_template('cybersecurityissues.html',
                            page_title='Cyber Security Issues',
-                           cybersecurity=cybersecurity)
+                           WebsiteContent=cybersecurity)
 
 
 #display the details of one pizza
