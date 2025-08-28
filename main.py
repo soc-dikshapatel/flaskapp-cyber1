@@ -22,7 +22,7 @@ def all_issues():
     conn = sqlite3.connect('my_database.db')
     cur = conn.cursor()
     # **** i will need to update this to match the tables and field names of my database
-    cur.execute('SELECT id, name FROM WebsiteContent ORDER BY name ASC;')
+    cur.execute('SELECT * FROM WebsiteContent;')
     # this mean select the primary id from the pizza table sort by name a-z
     #fetchall returns a list of results
     cybersecurity = cur.fetchall()
