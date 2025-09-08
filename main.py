@@ -3,6 +3,7 @@ from flask import Flask, render_template, abort
 app = Flask(__name__)
 import sqlite3
 
+
 @app.route('/')
 def index():
     return render_template('home.html', page_title='HOME')
@@ -41,11 +42,10 @@ def pizza(id):
     cur.execute('SELECT * FROM Pizza WHERE id=?;', (id, ))
     #fetch one returns a tuple containng the result, or NONE!
     pizza = cur.fetchone()
-    photo = pizza[4] #5th column in the pizza table
+    photo = pizza[4]  #5th column in the pizza table
     cur.execute(
         'SELECT name FROM TOPPING WHERE id IN (SELECT topping_id FROM PizzaTopping WHERE pizza_id=?)',
         (id, ))
-    )
     toppings = cur.fetchall()
     print(pizza, toppings, photo)  #debug
     #how do we handle an empty NONE result here? Could end badly....
@@ -53,16 +53,18 @@ def pizza(id):
     if pizza is None:
         abort(404)
     title = pizza[1].upper() + ' PIZZA'
-    return render_template('pizza.html', 
-                           page_title=title, 
+    return render_template('pizza.html',
+                           page_title=title,
                            pizza=pizza,
                            toppings=toppings,
                            photo=photo)
+
 
 #handle 404 errors
 @app.errorhandler(404)
 def page_not_found(e):
     return render_template("404.html")
+
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)
