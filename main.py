@@ -15,11 +15,11 @@ def about():
     return render_template('about.html', page_title='ABOUT')
 
 
-#List alll the pizzas in alphabetical order
+#List all the pizzas in alphabetical order
 #eventually link each one to a details page
 @app.route('/all_pizzas')
 def all_pizzas():
-    #changed from all_pizzas to all_issues
+    #changed from all_pizzas to all_topics
     conn = sqlite3.connect('pizza.db')
     cur = conn.cursor()
     # **** i will need to update this to match the tables and field names of my database
@@ -52,7 +52,7 @@ def pizza(id):
     conn.close()
     if pizza is None:
         abort(404)
-    title = pizza[1].upper() + ' PIZZA'
+    title = pizza[1].upper() + ' Pizza'
     return render_template('pizza.html',
                            page_title=title,
                            pizza=pizza,

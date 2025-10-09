@@ -15,3 +15,9 @@ footer{
   /*Height of the footer */
   background:#6cf;
 }
+
+.logo{
+  float: left;
+  height: 50px;
+  vertical-align: middle;
+}
